@@ -28,6 +28,7 @@ public class Config {
             return;
         }
         CONFIG_FILE = new File(getConfigPath());
+        //noinspection ResultOfMethodCallIgnored
         CONFIG_FILE.createNewFile();
     }
 

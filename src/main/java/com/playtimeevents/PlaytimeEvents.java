@@ -2,13 +2,13 @@ package com.playtimeevents;
 
 import com.playtimeevents.command.ModCommands;
 import net.fabricmc.api.DedicatedServerModInitializer;
-import net.fabricmc.api.ModInitializer;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.*;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -84,13 +84,7 @@ public class PlaytimeEvents implements DedicatedServerModInitializer {
             }
             ticks += value * multiplier;
         }
-
-        LOGGER.info("{} -> {}",time,ticks);
         return ticks;
-    }
-
-    public static Identifier id(String id) {
-        return Identifier.of(MOD_ID,id);
     }
 
     @Override

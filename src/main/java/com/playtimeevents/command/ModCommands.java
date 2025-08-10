@@ -68,7 +68,7 @@ public class ModCommands {
     }
 
     private static int showPlayTime(CommandContext<ServerCommandSource> ctx,boolean inTicks) {
-        if(!ctx.getSource().isExecutedByPlayer()){
+        if(!ctx.getSource().isExecutedByPlayer()||ctx.getSource().getPlayer() == null){
             ctx.getSource().sendFeedback(()->Text.literal("Please execute as a player"),false);
             return 1;
         }
@@ -95,8 +95,7 @@ public class ModCommands {
                     .append(Text.literal(" doesn't exist").formatted(Formatting.RED)),false);
             return 1;
         }
-        StringBuilder builder;
-        MutableText msg = Text.empty();
+        MutableText msg;
         if(playtimeEvents.isEmpty()){
            msg = Text.literal("Trigger ").formatted(Formatting.RED)
                    .append(Text.literal(triggerName).formatted(Formatting.YELLOW))
@@ -108,7 +107,7 @@ public class ModCommands {
             for (int i = 0; i < playtimeEvents.size(); i++) {
                 PlaytimeEvent event = playtimeEvents.get(i);
                 msg.append(Text.literal("/"));
-                String command = event.getCommand();
+                String command = event.command();
                 if(i < playtimeEvents.size() - 1){
                     command += "\n";
                 }
