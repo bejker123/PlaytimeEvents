@@ -12,9 +12,6 @@
   "entrypoints": {
     "server": [
       "com.playtimeevents.PlaytimeEvents"
-    ],
-    "client": [
-      "com.playtimeevents.PlaytimeEventsClient"
     ]
   },
   "mixins": [

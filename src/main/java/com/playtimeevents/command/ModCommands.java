@@ -37,7 +37,6 @@ public class ModCommands {
     private static final String SHORT_PREFIX = "pte";
 
     public static void init(){
-        TriggerTimeArgumentType.init();
         CommandRegistrationCallback.EVENT.register((dispatcher, dedicated,registrationEnvironment) -> {
 
             LiteralCommandNode<ServerCommandSource> node =
@@ -57,7 +56,7 @@ public class ModCommands {
                                     .build();
             showNode.addChild(literal("triggers").executes(ModCommands::showTriggers).build());
             showNode.addChild(literal("events")
-                    .then(argument("trigger",new TriggerTimeArgumentType()).executes(ModCommands::showEvents))
+                    .then(argument("trigger",IntegerArgumentType.integer(1)).executes(ModCommands::showEvents))
                     .build());
 
             node.addChild(showNode);
@@ -91,7 +90,9 @@ public class ModCommands {
 
         String triggerName = PlaytimeEvents.ticksToFormattedTime(trigger);
         if(playtimeEvents == null){
-            ctx.getSource().sendFeedback(()->Text.literal("Trigger "+triggerName+" doesn't exist"),false);
+            ctx.getSource().sendFeedback(()->Text.literal("Trigger ").formatted(Formatting.RED)
+                    .append(Text.literal(triggerName).formatted(Formatting.YELLOW))
+                    .append(Text.literal(" doesn't exist").formatted(Formatting.RED)),false);
             return 1;
         }
         StringBuilder builder;
